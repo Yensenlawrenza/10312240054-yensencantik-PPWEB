@@ -94,4 +94,10 @@ export const api = {
     }),
   deleteProduct: (id: string) =>
     request<void>(`/products/${id}`, { method: "DELETE" }),
+
+  chatAi: (pertanyaan: string) =>
+    request<{ jawaban: string }>("/ai/chat", {
+      method: "POST",
+      body: JSON.stringify({ pertanyaan }),
+    }),
 };

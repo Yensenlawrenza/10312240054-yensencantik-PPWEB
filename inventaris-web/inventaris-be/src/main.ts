@@ -19,5 +19,10 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   await app.listen(3001);
+  console.log('>>> Server berjalan di http://localhost:3001');
 }
-bootstrap();
+
+bootstrap().catch((err) => {
+  console.error('>>> GAGAL START:', err);
+  process.exit(1);
+});

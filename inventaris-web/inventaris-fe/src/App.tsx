@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "./api";
 import AuthPage from "./AuthPage";
+import AiChat from "./AiChat";
 import { clearSession, getEmail, getToken, UNAUTHORIZED_EVENT } from "./auth";
 import type { Category, Product, ProductInput } from "./types";
 import "./App.css";
 import "./auth.css";
-import "./App.css";
 
 const emptyForm: ProductInput = {
   name: "",
@@ -352,6 +352,8 @@ function Inventory({
           </tbody>
         </table>
       </section>
+
+      <AiChat />
     </div>
   );
 }
