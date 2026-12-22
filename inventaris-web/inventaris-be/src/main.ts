@@ -8,7 +8,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.enableCors({ origin: 'http://localhost:5173' });
+  app.enableCors({
+    origin: [
+      'http://localhost:5173',
+      'https://10312240054-yensencantik-ppweb.vercel.app',
+    ],
+    credentials: true,
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,8 +24,9 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  await app.listen(3001);
-  console.log('>>> Server berjalan di http://localhost:3001');
+  const port = process.env.PORT || 3001;
+  await app.listen(port, '0.0.0.0');
+  console.log(`>>> Server berjalan di port ${port}`);
 }
 
 bootstrap().catch((err) => {
